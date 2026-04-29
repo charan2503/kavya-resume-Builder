@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya — Build Resumes That Get You Hired</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --bg: #F0EEF9;
+  --bg2: #E8E4F5;
+  --bg3: #DDD8F0;
+  --violet: #5B3FE4;
+  --violet-d: #3D25B0;
+  --violet-l: #7B65F0;
+  --violet-pale: #EBE7FD;
+  --mint: #1EC892;
+  --mint-pale: #DFFAF1;
+  --coral: #FF5C5C;
+  --dark: #0F0E1A;
+  --dark2: #1C1A2E;
+  --dark3: #2E2B45;
+  --mid: #6B6585;
+  --white: #FEFEFE;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--dark);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── GRID BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(91,63,228,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,63,228,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  height: 68px;
+  background: rgba(240,238,249,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(91,63,228,0.12);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--violet);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-mark::after {
+  content: 'K';
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+
+.logo-name {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--dark);
+}
+
+.logo-name span { color: var(--violet); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mid);
+  text-decoration: none;
+  transition: color 0.2s;
+  letter-spacing: 0.1px;
+}
+
+.nav-links a:hover { color: var(--dark); }
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-nav-ghost {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-nav-ghost:hover { background: var(--bg2); }
+
+.btn-nav-primary {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  background: var(--violet);
+  border: none;
+  cursor: pointer;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-nav-primary:hover { background: var(--violet-d); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding-top: 68px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 80px;
+  padding-right: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* big decorative circle */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 60px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(91,63,228,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-left { padding: 60px 0; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--violet-pale);
+  border: 1px solid rgba(91,63,228,0.2);
+  border-radius: 100px;
+  padding: 6px 14px 6px 8px;
+  margin-bottom: 28px;
+}
+
+.badge-pill {
+  background: var(--violet);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.badge-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--violet-d);
+}
+
+h1.hero-h1 {
+  font-family: var(--font-head);
+  font-size: clamp(52px, 5vw, 76px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  color: var(--dark);
+  margin-bottom: 24px;
+}
+
+h1.hero-h1 .accent {
+  color: var(--violet);
+  display: block;
+}
+
+h1.hero-h1 .serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mint);
+}
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--mid);
+  line-height: 1.75;
+  max-width: 420px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.btn-hero {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  background: var(--violet);
+  border: none;
+  cursor: pointer;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(91,63,228,0.3);
+}
+.btn-hero:hover {
+  background: var(--violet-d);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(91,63,228,0.4);
+}
+
+.btn-hero-ghost {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dark);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: gap 0.2s;
+}
+.btn-hero-ghost:hover { gap: 12px; }
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mid);
+}
+
+.trust-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  flex-shrink: 0;
+}
+
+/* ── HERO RIGHT: Resume Mockup ── */
+.hero-right {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.resume-preview {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(15,14,26,0.18), 0 4px 20px rgba(91,63,228,0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.resume-topbar {
+  background: var(--violet);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resume-avatar-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.resume-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+.resume-name-block { color: white; }
+
+.resume-name {
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.resume-role {
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 300;
+}
+
+.resume-score-badge {
+  background: var(--mint);
+  color: var(--dark);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.score-num {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.resume-body { padding: 20px 24px; }
+
+.resume-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 8px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--bg3);
+}
+
+.resume-summary-text {
+  font-size: 12px;
+  color: #444;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.resume-job {
+  margin-bottom: 10px;
+}
+
+.resume-job-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dark);
+  display: flex;
+  justify-content: space-between;
+}
+
+.resume-job-date {
+  font-weight: 400;
+  color: var(--mid);
+  font-size: 11px;
+}
+
+.resume-job-company {
+  font-size: 11px;
+  color: var(--mid);
+  margin-bottom: 4px;
+}
+
+.resume-job-point {
+  font-size: 11px;
+  color: #555;
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 2px;
+  line-height: 1.5;
+}
+
+.resume-job-point::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-size: 9px;
+  top: 1px;
+}
+
+.resume-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.skill-chip {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--violet-pale);
+  color: var(--violet-d);
+  border: 1px solid rgba(91,63,228,0.15);
+}
+
+.ai-rewrite-bar {
+  margin: 14px 0 0;
+  background: linear-gradient(135deg, var(--mint-pale), #f0faf7);
+  border: 1px solid rgba(30,200,146,0.3);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ai-icon {
+  width: 20px; height: 20px;
+  background: var(--mint);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+
+.ai-rewrite-content { flex: 1; }
+
+.ai-rewrite-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 3px;
+}
+
+.ai-rewrite-text {
+  font-size: 11px;
+  color: #2E7A5A;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.ai-rewrite-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ai-mini-btn {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.accept-btn { background: var(--mint); color: white; }
+.skip-btn { background: rgba(0,0,0,0.06); color: #666; }
+
+/* floating cards */
+.float-card {
+  position: absolute;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  animation: floaty 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes floaty {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.fc-1 {
+  background: white;
+  bottom: 60px; left: -50px;
+  animation-delay: 0s;
+}
+
+.fc-2 {
+  background: var(--dark);
+  top: 40px; right: -50px;
+  animation-delay: 2s;
+}
+
+.fc-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.fc-1 .fc-label { color: #aaa; }
+.fc-2 .fc-label { color: rgba(255,255,255,0.4); }
+
+.fc-value {
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--violet);
+}
+
+.fc-2 .fc-value { color: var(--mint); }
+
+.fc-sub { font-size: 11px; color: #bbb; margin-top: 2px; }
+.fc-2 .fc-sub { color: rgba(255,255,255,0.35); }
+
+/* ── LOGOS ── */
+.logos-section {
+  background: var(--dark);
+  padding: 48px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.logos-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.logos-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logos-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.logo-company {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: -0.5px;
+  transition: color 0.2s;
+}
+
+.logo-company:hover { color: rgba(255,255,255,0.5); }
+
+/* ── FEATURES ── */
+.features-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 120px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 16px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 20px; height: 2px;
+  background: var(--violet);
+  border-radius: 2px;
+}
+
+h2.sec-title {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 3.5vw, 54px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--dark);
+  margin-bottom: 16px;
+  max-width: 500px;
+}
+
+h2.sec-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--violet);
+}
+
+.sec-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--mid);
+  max-width: 480px;
+  line-height: 1.75;
+  margin-bottom: 64px;
+}
+
+.features-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: 16px;
+}
+
+.f-card {
+  background: white;
+  border-radius: 16px;
+  padding: 36px 32px;
+  border: 1px solid rgba(91,63,228,0.08);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.f-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(91,63,228,0.12);
+}
+
+.f-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--violet-pale) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.f-card:hover::before { opacity: 1; }
+
+.f-card.col-7 { grid-column: span 7; }
+.f-card.col-5 { grid-column: span 5; }
+.f-card.col-4 { grid-column: span 4; }
+.f-card.col-8 { grid-column: span 8; }
+
+.f-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.f-icon.violet { background: var(--violet-pale); }
+.f-icon.mint { background: var(--mint-pale); }
+.f-icon.coral { background: #FFE8E8; }
+.f-icon.amber { background: #FFF3E0; }
+
+.f-num {
+  position: absolute;
+  bottom: 24px; right: 28px;
+  font-family: var(--font-head);
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(91,63,228,0.04);
+  line-height: 1;
+  z-index: 0;
+}
+
+.f-title {
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+
+.f-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--mid);
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+}
+
+.f-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.f-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: var(--violet-pale);
+  color: var(--violet-d);
+  border: 1px solid rgba(91,63,228,0.15);
+}
+
+/* ATS Score Visual inside card */
+.ats-visual {
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.ats-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ats-bar-label {
+  font-size: 11px;
+  color: var(--mid);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.ats-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--bg2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ats-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--violet);
+  transition: width 1s;
+}
+
+.ats-bar-fill.mint { background: var(--mint); }
+.ats-bar-fill.coral { background: var(--coral); }
+
+.ats-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dark);
+  width: 32px;
+  text-align: right;
+}
+
+/* ── HOW IT WORKS ── */
+.how-section {
+  background: var(--dark);
+  padding: 100px 80px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.how-section::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(91,63,228,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.how-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.how-inner .section-tag { color: var(--mint); }
+.how-inner .section-tag::before { background: var(--mint); }
+.how-inner h2.sec-title { color: white; max-width: 600px; }
+.how-inner h2.sec-title em { color: var(--violet-l); }
+.how-inner .sec-sub { color: rgba(255,255,255,0.45); margin-bottom: 72px; }
+
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.step {
+  background: var(--dark2);
+  padding: 44px 36px;
+  position: relative;
+  transition: background 0.25s;
+}
+
+.step:hover { background: var(--dark3); }
+
+.step-num {
+  font-family: var(--font-head);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--violet-l);
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+}
+
+.step-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.step-title {
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.step-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+}
+
+/* ── PRICING ── */
+.pricing-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 120px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.pricing-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 56px;
+  font-size: 14px;
+  color: var(--mid);
+}
+
+.toggle-track {
+  width: 44px; height: 24px;
+  background: var(--violet);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: left 0.2s;
+}
+
+.save-badge {
+  background: var(--mint-pale);
+  color: var(--mint);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(30,200,146,0.3);
+}
+
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.p-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px 36px;
+  border: 1px solid rgba(91,63,228,0.1);
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(91,63,228,0.1);
+}
+
+.p-card.featured {
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: scale(1.04);
+  box-shadow: 0 24px 80px rgba(91,63,228,0.35);
+}
+
+.p-card.featured:hover {
+  transform: scale(1.04) translateY(-4px);
+}
+
+.popular-tag {
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--mint);
+  color: var(--dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.p-plan {
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 16px;
+}
+
+.p-card.featured .p-plan { color: rgba(255,255,255,0.6); }
+
+.p-price {
+  font-family: var(--font-head);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -2px;
+}
+
+.p-price sup { font-size: 24px; font-weight: 500; vertical-align: super; letter-spacing: 0; }
+
+.p-card.featured .p-price { color: white; }
+
+.p-period {
+  font-size: 13px;
+  color: var(--mid);
+  margin-bottom: 24px;
+}
+
+.p-card.featured .p-period { color: rgba(255,255,255,0.5); }
+
+.p-divider {
+  height: 1px;
+  background: var(--bg2);
+  margin-bottom: 24px;
+}
+
+.p-card.featured .p-divider { background: rgba(255,255,255,0.15); }
+
+.p-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--mid);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.p-card.featured .p-desc { color: rgba(255,255,255,0.6); }
+
+.p-features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.p-features li {
+  font-size: 14px;
+  color: var(--dark);
+  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.p-card.featured .p-features li {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.check {
+  width: 18px; height: 18px;
+  background: var(--mint-pale);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.p-card.featured .check { background: rgba(30,200,146,0.2); }
+
+.btn-plan {
+  display: block;
+  text-align: center;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid var(--dark);
+  color: var(--dark);
+  background: transparent;
+}
+
+.btn-plan:hover { background: var(--dark); color: white; }
+
+.btn-plan.bright {
+  background: white;
+  border-color: white;
+  color: var(--violet);
+}
+
+.btn-plan.bright:hover { background: rgba(255,255,255,0.9); }
+
+/* ── TESTIMONIALS ── */
+.testi-section {
+  background: var(--bg2);
+  padding: 100px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.testi-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.t-card {
+  background: white;
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid rgba(91,63,228,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.t-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(91,63,228,0.1);
+}
+
+.t-stars {
+  color: #F59E0B;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.t-text {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--dark);
+  line-height: 1.75;
+  margin-bottom: 24px;
+  font-style: italic;
+  font-family: var(--font-serif);
+}
+
+.t-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.t-av {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.t-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.t-role {
+  font-size: 12px;
+  color: var(--mid);
+  margin-top: 2px;
+}
+
+/* ── CTA ── */
+.cta-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 80px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-box {
+  background: var(--violet);
+  border-radius: 24px;
+  padding: 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 400px;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* decorative circles */
+.cta-box::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border: 60px solid rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+
+.cta-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+.cta-h2 {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  color: white;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--mint);
+}
+
+.cta-p {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  max-width: 440px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cta-white {
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--violet);
+  background: white;
+  border: none;
+  cursor: pointer;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.btn-cta-white:hover { background: rgba(255,255,255,0.92); transform: translateY(-2px); }
+
+.btn-cta-outline {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  padding: 16px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-cta-outline:hover { background: rgba(255,255,255,0.18); }
+
+.cta-fine {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  padding: 64px 80px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner { max-width: 1440px; margin: 0 auto; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-bottom: 32px;
+}
+
+.f-brand .logo-name { color: white; }
+.f-brand .logo-name span { color: var(--violet-l); }
+
+.f-tagline {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.65;
+  margin: 16px 0 24px;
+  max-width: 280px;
+}
+
+.f-col-head {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  margin-bottom: 16px;
+}
+
+.f-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.f-links a {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.f-links a:hover { color: white; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.f-copy { font-size: 13px; color: rgba(255,255,255,0.2); }
+
+.f-legal { display: flex; gap: 24px; }
+.f-legal a { font-size: 13px; color: rgba(255,255,255,0.2); text-decoration: none; transition: color 0.2s; }
+.f-legal a:hover { color: rgba(255,255,255,0.5); }
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark"></div>
+    <span class="logo-name">Kav<span>ya</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#">Templates</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="#" class="btn-nav-ghost">Sign in</a>
+    <a href="#" class="btn-nav-primary">Build your resume →</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-pill">New</span>
+      <span class="badge-text">ATS Score 2.0 is live — try it free</span>
+    </div>
+
+    <h1 class="hero-h1">
+      Resumes that<br>
+      <span class="accent">actually get</span>
+      <span class="serif">interviews.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Kavya uses AI to build, optimize, and tailor your resume for every job — beating ATS filters and getting your CV in front of real humans.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#" class="btn-hero">
+        Build my resume free
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-hero-ghost">
+        See templates
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="#0F0E1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div>No credit card needed</div>
+      <div class="trust-item"><div class="trust-dot"></div>50+ ATS-ready templates</div>
+      <div class="trust-item"><div class="trust-dot"></div>Export in PDF & DOCX</div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Floating Cards -->
+    <div class="float-card fc-1">
+      <div class="fc-label">Resumes built</div>
+      <div class="fc-value">248K+</div>
+      <div class="fc-sub">this month alone</div>
+    </div>
+
+    <div class="float-card fc-2">
+      <div class="fc-label">Interview rate</div>
+      <div class="fc-value">3.8×</div>
+      <div class="fc-sub">vs manual resumes</div>
+    </div>
+
+    <!-- Resume Preview -->
+    <div class="resume-preview">
+      <div class="resume-topbar">
+        <div class="resume-avatar-area">
+          <div class="resume-avatar">PK</div>
+          <div class="resume-name-block">
+            <div class="resume-name">Priya Krishnamurthy</div>
+            <div class="resume-role">Senior Product Designer · Bangalore, IN</div>
+          </div>
+        </div>
+        <div class="resume-score-badge">
+          <span class="score-num">96</span>
+          <span class="score-label">ATS Score</span>
+        </div>
+      </div>
+
+      <div class="resume-body">
+        <div class="resume-section-label">Summary</div>
+        <p class="resume-summary-text">Product designer with 6 years crafting 0→1 experiences for fintech and SaaS companies. Shipped 3 products to 1M+ users.</p>
+
+        <div class="resume-section-label">Experience</div>
+        <div class="resume-job">
+          <div class="resume-job-title">
+            Senior Product Designer
+            <span class="resume-job-date">2022 – Present</span>
+          </div>
+          <div class="resume-job-company">Razorpay · Full-time</div>
+          <div class="resume-job-point">Redesigned checkout flow → 23% drop in abandonment rate</div>
+          <div class="resume-job-point">Led 0→1 design of merchant dashboard, 40K MAU</div>
+        </div>
+
+        <div class="resume-section-label">Skills</div>
+        <div class="resume-skills-row">
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">User Research</span>
+          <span class="skill-chip">Prototyping</span>
+          <span class="skill-chip">Design Systems</span>
+          <span class="skill-chip">A/B Testing</span>
+        </div>
+
+        <div class="ai-rewrite-bar">
+          <div class="ai-icon">✦</div>
+          <div class="ai-rewrite-content">
+            <div class="ai-rewrite-tag">Kavya AI suggests</div>
+            <div class="ai-rewrite-text">"Increased checkout conversion by 23% through data-driven UX redesign, reducing cart abandonment across 2.4M monthly transactions."</div>
+            <div class="ai-rewrite-actions">
+              <button class="ai-mini-btn accept-btn">Use this ↵</button>
+              <button class="ai-mini-btn skip-btn">Skip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOGOS ── -->
+<div class="logos-section">
+  <div class="logos-inner">
+    <div class="logos-label">Trusted by job seekers placed at</div>
+    <div class="logos-row">
+      <div class="logo-company">Google</div>
+      <div class="logo-company">Microsoft</div>
+      <div class="logo-company">Swiggy</div>
+      <div class="logo-company">Razorpay</div>
+      <div class="logo-company">Flipkart</div>
+      <div class="logo-company">Zepto</div>
+      <div class="logo-company">Atlassian</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" id="features">
+  <div class="section-tag reveal">What Kavya does</div>
+  <h2 class="sec-title reveal">Every tool you need to<br><em>land the job</em></h2>
+  <p class="sec-sub reveal">From blank page to interview-ready in under 10 minutes.</p>
+
+  <div class="features-bento">
+
+    <div class="f-card col-7 reveal">
+      <div class="f-icon violet">✦</div>
+      <div class="f-num">01</div>
+      <div class="f-title">AI-Powered Resume Builder</div>
+      <p class="f-desc">Answer a few questions. Kavya writes your entire resume — tailored to your industry, role, and experience level. No staring at blank fields.</p>
+      <div class="f-tags">
+        <span class="f-tag">Auto-fill from LinkedIn</span>
+        <span class="f-tag">Role-specific phrasing</span>
+        <span class="f-tag">Instant first draft</span>
+      </div>
+    </div>
+
+    <div class="f-card col-5 reveal" style="transition-delay:0.1s">
+      <div class="f-icon mint">📊</div>
+      <div class="f-num">02</div>
+      <div class="f-title">ATS Score Analyzer</div>
+      <p class="f-desc">See exactly how your resume scores against any job description — before you apply.</p>
+      <div class="ats-visual">
+        <div class="ats-bar-row">
+          <div class="ats-bar-label">Keywords</div>
+          <div class="ats-bar-track"><div class="ats-bar-fill" style="width:92%"></div></div>
+          <div class="ats-pct">92%</div>
+        </div>
+        <div class="ats-bar-row">
+          <div class="ats-bar-label">Format</div>
+          <div class="ats-bar-track"><div class="ats-bar-fill mint" style="width:98%"></div></div>
+          <div class="ats-pct">98%</div>
+        </div>
+        <div class="ats-bar-row">
+          <div class="ats-bar-label">Impact</div>
+          <div class="ats-bar-track"><div class="ats-bar-fill coral" style="width:74%"></div></div>
+          <div class="ats-pct">74%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-card col-4 reveal" style="transition-delay:0.1s">
+      <div class="f-icon coral">🎯</div>
+      <div class="f-num">03</div>
+      <div class="f-title">Job-Specific Tailoring</div>
+      <p class="f-desc">Paste any job description. Kavya rewrites your bullets to match it — instantly. Apply to 20 jobs with 20 tailored resumes.</p>
+    </div>
+
+    <div class="f-card col-8 reveal" style="transition-delay:0.2s">
+      <div class="f-icon amber">🎨</div>
+      <div class="f-num">04</div>
+      <div class="f-title">50+ Designer Templates — All ATS-Safe</div>
+      <p class="f-desc">Beautiful designs that won't get rejected by automated screening. Every template is tested against major ATS platforms including Workday, Greenhouse, and Lever. Export as pixel-perfect PDF or editable DOCX in one click.</p>
+      <div class="f-tags">
+        <span class="f-tag">Workday tested</span>
+        <span class="f-tag">PDF export</span>
+        <span class="f-tag">DOCX export</span>
+        <span class="f-tag">1-click apply</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-tag reveal">Simple process</div>
+    <h2 class="sec-title reveal">From zero to hired in<br><em>four steps</em></h2>
+    <p class="sec-sub reveal">No writing skills needed. No design knowledge. Just your career history.</p>
+
+    <div class="steps-row">
+      <div class="step reveal">
+        <div class="step-num">Step 01</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Enter your experience</div>
+        <p class="step-desc">Type or paste your work history, or import directly from your LinkedIn profile in one click.</p>
+      </div>
+
+      <div class="step reveal" style="transition-delay:0.1s">
+        <div class="step-num">Step 02</div>
+        <span class="step-icon">✦</span>
+        <div class="step-title">AI writes your resume</div>
+        <p class="step-desc">Kavya generates a complete, professional resume with strong action verbs and quantified impact statements.</p>
+      </div>
+
+      <div class="step reveal" style="transition-delay:0.2s">
+        <div class="step-num">Step 03</div>
+        <span class="step-icon">🎯</span>
+        <div class="step-title">Tailor for each job</div>
+        <p class="step-desc">Paste the job description. Kavya rewrites your bullets to match keywords and beat the ATS in seconds.</p>
+      </div>
+
+      <div class="step reveal" style="transition-delay:0.3s">
+        <div class="step-num">Step 04</div>
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Export & apply</div>
+        <p class="step-desc">Download your polished PDF or DOCX and apply with confidence. Track your applications in the dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing-section" id="pricing">
+  <div class="section-tag reveal">Fair pricing</div>
+  <h2 class="sec-title reveal">Invest in your<br><em>next job</em></h2>
+  <p class="sec-sub reveal">One great resume pays for itself. Start free, upgrade when you're ready.</p>
+
+  <div class="pricing-toggle reveal">
+    <span>Monthly</span>
+    <div class="toggle-track"><div class="toggle-knob" style="left:23px"></div></div>
+    <span>Annual</span>
+    <span class="save-badge">Save 40%</span>
+  </div>
+
+  <div class="pricing-cards">
+
+    <!-- Free -->
+    <div class="p-card reveal">
+      <div class="p-plan">Free</div>
+      <div class="p-price"><sup>₹</sup>0</div>
+      <div class="p-period">forever</div>
+      <div class="p-divider"></div>
+      <p class="p-desc">Perfect for trying Kavya and building your first resume.</p>
+      <ul class="p-features">
+        <li><span class="check">✓</span> 1 resume</li>
+        <li><span class="check">✓</span> 5 ATS score checks</li>
+        <li><span class="check">✓</span> 3 basic templates</li>
+        <li><span class="check">✓</span> PDF export</li>
+        <li><span class="check">✓</span> Basic AI suggestions</li>
+      </ul>
+      <a href="#" class="btn-plan">Get started free</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="p-card featured reveal" style="transition-delay:0.1s">
+      <div class="popular-tag">Most popular</div>
+      <div class="p-plan">Pro</div>
+      <div class="p-price"><sup>₹</sup>299</div>
+      <div class="p-period">per month · billed annually</div>
+      <div class="p-divider"></div>
+      <p class="p-desc">For serious job seekers who want every advantage in the market.</p>
+      <ul class="p-features">
+        <li><span class="check">✓</span> Unlimited resumes</li>
+        <li><span class="check">✓</span> Unlimited ATS checks</li>
+        <li><span class="check">✓</span> All 50+ templates</li>
+        <li><span class="check">✓</span> Job-specific tailoring</li>
+        <li><span class="check">✓</span> PDF + DOCX export</li>
+        <li><span class="check">✓</span> Cover letter builder</li>
+        <li><span class="check">✓</span> Application tracker</li>
+      </ul>
+      <a href="#" class="btn-plan bright">Start 7-day free trial</a>
+    </div>
+
+    <!-- Teams -->
+    <div class="p-card reveal" style="transition-delay:0.2s">
+      <div class="p-plan">Teams</div>
+      <div class="p-price"><sup>₹</sup>799</div>
+      <div class="p-period">per seat/month · billed annually</div>
+      <div class="p-divider"></div>
+      <p class="p-desc">For placement agencies, career coaches, and HR teams managing multiple candidates.</p>
+      <ul class="p-features">
+        <li><span class="check">✓</span> Everything in Pro</li>
+        <li><span class="check">✓</span> Candidate management</li>
+        <li><span class="check">✓</span> Bulk resume builder</li>
+        <li><span class="check">✓</span> White-label exports</li>
+        <li><span class="check">✓</span> Analytics dashboard</li>
+        <li><span class="check">✓</span> Priority support</li>
+        <li><span class="check">✓</span> Custom templates</li>
+      </ul>
+      <a href="#" class="btn-plan">Contact sales</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <div class="section-tag reveal">Real results</div>
+    <h2 class="sec-title reveal">People got <em>hired.</em><br>Here's what they said.</h2>
+    <p class="sec-sub reveal" style="margin-bottom: 56px;">From fresh graduates to senior professionals — Kavya worked for all of them.</p>
+
+    <div class="testi-grid">
+
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"I applied to 12 jobs, got 9 interviews. Before Kavya, I'd send 50 applications and get nothing. The ATS tailoring is genuinely magic."</p>
+        <div class="t-author">
+          <div class="t-av" style="background:#5B3FE4;">RN</div>
+          <div>
+            <div class="t-name">Rahul Nair</div>
+            <div class="t-role">Software Engineer · Placed at Atlassian</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal" style="transition-delay:0.1s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"As a career counsellor, I use Kavya Teams for all my clients. The bulk builder alone saves me 6 hours a week. The templates are actually beautiful."</p>
+        <div class="t-author">
+          <div class="t-av" style="background:#1EC892;">DM</div>
+          <div>
+            <div class="t-name">Divya Menon</div>
+            <div class="t-role">Career Coach · Chennai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal" style="transition-delay:0.2s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">"Freshly graduated with no idea how to write a resume. Kavya built one in 8 minutes that my senior engineer friends said was better than theirs."</p>
+        <div class="t-author">
+          <div class="t-av" style="background:#FF5C5C;">AS</div>
+          <div>
+            <div class="t-name">Aarav Singh</div>
+            <div class="t-role">Fresh Graduate · Placed at Swiggy</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-box">
+    <div class="cta-tag">Your next chapter starts here</div>
+    <h2 class="cta-h2">Your dream job is<br><em>one resume away.</em></h2>
+    <p class="cta-p">Stop guessing what hiring managers want. Let Kavya build it for you — in minutes, not hours.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-cta-white">Build my resume free →</a>
+      <a href="#" class="btn-cta-outline">See all templates</a>
+    </div>
+    <p class="cta-fine">Free forever plan · No credit card · 2-min setup</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="f-brand">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <span class="logo-name">Kav<span>ya</span></span>
+        </div>
+        <p class="f-tagline">The AI resume builder that gets you interviews — not just a pretty document.</p>
+      </div>
+
+      <div>
+        <div class="f-col-head">Product</div>
+        <ul class="f-links">
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">ATS Checker</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="f-col-head">Resources</div>
+        <ul class="f-links">
+          <li><a href="#">Resume Tips</a></li>
+          <li><a href="#">Career Blog</a></li>
+          <li><a href="#">Salary Guide</a></li>
+          <li><a href="#">Interview Prep</a></li>
+          <li><a href="#">Help Centre</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="f-col-head">Company</div>
+        <ul class="f-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="f-copy">© 2026 Kavya AI, Inc. All rights reserved.</div>
+      <div class="f-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
